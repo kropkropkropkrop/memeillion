@@ -218,6 +218,9 @@ form input.bad{animation:shake .35s;border-color:var(--pk);box-shadow:0 0 0 4px 
 .allans[open] summary::before{content:"−"}
 .scrollbox{max-height:360px;overflow-y:auto;border:2px solid var(--line);border-radius:14px;padding:0 14px;margin-top:8px;overscroll-behavior:contain}
 .scrollbox .list{margin:0}.scrollbox .list li:first-child{border-top:0}
+.dist{margin:18px 0 8px;padding:16px;border:2px solid var(--line);border-radius:16px}
+.beat{margin:0 0 10px;font-weight:700;font-size:18px}.beat b{font:400 24px Bungee,Impact,sans-serif;color:#ff3d8b}
+#dfig{position:relative;height:180px}#dfig>svg{position:absolute;inset:0}
 .how{margin:0;padding-left:20px;color:var(--soft)}.how li{margin-bottom:6px}
 </style>
 <main id="app" aria-live="polite"></main>
@@ -406,15 +409,30 @@ function reveal(){const p=S.qs[S.i],r=S.res[S.i],t=r.t?TIERS.find(x=>x.n===r.t):
  <div class="row"><button class="btn" id="nx">${S.i<6?"Next prompt":"See my aura"}</button></div>`;
  const b=$("nx");b.focus();b.onclick=()=>{S.i++;S.i<7?ask():end()}}
 
+/* score curve: 3000 simulated players answer the same prompts, picking answers as often as their estimated share */
+function simScores(qs,seed){const r=rng(seed),out=[];const W=qs.map(p=>{const A=p.ans.map(a=>{const v=pct(p,a);return[v,tierOf(v,p,a).pts]});return{A,tot:A.reduce((s,x)=>s+x[0],0)}});
+ for(let i=0;i<3000;i++){let s=0;for(const w of W){if(r()<.12)continue;let x=r()*w.tot;for(const[v,pts]of w.A){x-=v;if(x<=0){s+=pts;break}}}out.push(s)}return out}
+function drawDist(fig,sims,you){const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;const pb=24,top=30,X=v=>8+(W-16)*v/700,N=120,bw=22;
+ const d=[];for(let k=0;k<=N;k++){const x=700*k/N;let t=0;for(const s of sims)t+=Math.exp(-(((x-s)/bw)**2)/2);d.push([x,t])}const mx=Math.max(...d.map(p=>p[1]))||1;
+ const Y=t=>H-pb-(H-pb-top)*t/mx,line=d.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(""),area=line+`L${X(700)} ${H-pb}L${X(0)} ${H-pb}Z`;
+ const xu=X(Math.min(700,you)),lab=Math.min(W-44,Math.max(44,xu)),ticks=W<420?[0,350,700]:[0,100,200,300,400,500,600,700];
+ fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Score curve with your score marked"><defs><clipPath id="clu"><rect x="0" y="0" width="${xu}" height="${H}"/></clipPath></defs>
+ <path d="${area}" fill="var(--line)"/><path d="${area}" fill="#ff3d8b" opacity=".85" clip-path="url(#clu)"/><path d="${line}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+ <line x1="${xu}" x2="${xu}" y1="${top-6}" y2="${H-pb}" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="${lab-40}" y="0" width="80" height="22" rx="11" fill="#ffe14d" stroke="#0c0f2e" stroke-width="2"/><text x="${lab}" y="15" text-anchor="middle" font-size="12" font-weight="800" fill="#0c0f2e">You · ${you}</text>
+ <line x1="${X(0)}" x2="${X(700)}" y1="${H-pb}" y2="${H-pb}" stroke="var(--soft)"/>${ticks.map(t=>`<text x="${X(t)}" y="${H-6}" text-anchor="${t===0?"start":t===700?"end":"middle"}" font-size="12" fill="var(--soft)">${t}</text>`).join("")}</svg>`};
+ draw();const ro=new ResizeObserver(draw);ro.observe(fig)}
 function end(replay){const total=S.res.reduce((s,r)=>s+r.pts,0),rank=RANKS.find(r=>total>=r[0])[1];
  if(!replay){if(S.mode==="daily")store.set("memeillion-"+today(),{total,rank,res:S.res,qs:S.qs.map(q=>q.id)});save()}
  const grid=S.res.map(r=>r.t?TIERS.find(x=>x.n===r.t).sq:"⬛").join("");
  const txt=`Memeillion ${S.mode==="daily"?today():"practice"}\n${grid}\n${total} aura · ${rank}`;
  app.innerHTML=`<p class="k">${S.mode==="daily"?"Today's scroll":"Practice round"} · done</p><h2>${esc(rank)}</h2><p class="big">${total}<span style="font-size:.38em"> / 700 aura</span></p>
+ <div class="dist"><p class="beat">You scored better than <b id="beat">…</b> of players</p><div class="fig" id="dfig"></div><p class="note" style="margin-top:6px">Curve from 3,000 simulated players answering these same prompts.</p></div>
  <ul class="list">${S.res.map((r,j)=>`<li><span><b>${esc(S.qs[j]?S.qs[j].q:"")}</b><br>${r.n?esc(r.n)+" · "+esc(r.t):"<span class='pct'>no answer</span>"}</span><span class="pct">+${r.pts}</span></li>`).join("")}</ul>
  <p class="cdl" style="margin-top:20px">Next daily scroll in <b class="cd"></b></p>
  <div class="share">${esc(txt)}</div>
  <div class="row"><button class="btn" id="cp">Copy score</button><button class="btn ghost" id="pr">Practice round</button><button class="btn ghost" id="hm">Home</button></div>`;
+ {const qs=S.qs.filter(Boolean);const sims=simScores(qs,(S.mode==="daily"?today():"p")+qs.map(q=>q.id).join(""));const lo=sims.filter(x=>x<total).length,eq=sims.filter(x=>x===total).length;
+  $("beat").textContent=Math.round((lo+eq/2)/sims.length*100)+"%";drawDist($("dfig"),sims,total)}
  const cp=$("cp");cp.onclick=async()=>{try{await navigator.clipboard.writeText(txt);cp.textContent="Copied"}catch(e){cp.textContent="Select the text above to copy"}};
  $("pr").onclick=()=>begin("practice");$("hm").onclick=start}
 
