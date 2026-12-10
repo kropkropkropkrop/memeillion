@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memeillion</title>
+<meta name="claude:search" content="Memeillion is a daily meme trivia game about Gen Z and Gen Alpha internet culture, from Italian brainrot and 6-7 to aura farming and NicheTok memes. Players get seven open-ended prompts with 25 seconds each, and rarer answers earn more aura. A cartoon character climbs from the ground into space and gets cooler with every good answer, with sticker art around the page. It is a rare-answer trivia game like Pointless or Krillion, with live answer stats shared between players.">
+<meta name="description" content="Memeillion: the daily meme trivia game. Name the meme nobody else thinks of. 7 prompts a day, 25 seconds each, rarer answers earn more aura.">
+<meta property="og:title" content="Memeillion: the daily meme trivia game">
+<meta property="og:description" content="7 meme prompts a day. Be the only one who said it.">
+<meta name="theme-color" content="#2341ff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud and jokey, but calm and roomy to read.
+   IDEA: an aura climb: every rare answer launches your character higher and makes them cooler.
+   PICTURE: the climb scene beside the game card; sticker art in the margins.
+   COLOUR and TYPE: electric blue field, sticker yellow, hot pink; Bungee titles, Rubik text.
+   LAYOUT: logo, then climb (left) + game card (right); stacks on phones. */
+:root{color-scheme:light dark;--edge:light-dark(#0c0f2e,#6d76d6);--bg:light-dark(#2341ff,#121a78);--card:light-dark(#fff,#141a52);--ink:light-dark(#0c0f2e,#f2f3ff);--soft:light-dark(#61668a,#aab0dd);--line:light-dark(#eceef8,#252c6a);--y:#ffe14d;--pk:#ff3d8b;--on:#0c0f2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(rgba(255,255,255,.13) 1.5px,transparent 1.7px) 0 0/24px 24px;color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh;position:relative}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <radialGradient id="glow"><stop offset="0" stop-color="#fff6a8" stop-opacity=".95"/><stop offset=".55" stop-color="#ffe14d" stop-opacity=".45"/><stop offset="1" stop-color="#ffe14d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#e08a00"/></linearGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050822"/><stop offset=".45" stop-color="#14207a"/><stop offset=".75" stop-color="#3d6bff"/><stop offset="1" stop-color="#a9e2ff"/></linearGradient>
+ <symbol id="s-capy" viewBox="0 0 100 100"><ellipse cx="50" cy="60" rx="38" ry="28" fill="#a8743f" stroke="#fff" stroke-width="5"/><ellipse cx="50" cy="60" rx="38" ry="28" fill="#a8743f"/><ellipse cx="28" cy="52" rx="20" ry="17" fill="#b98449"/><circle cx="22" cy="46" r="3" fill="#2a1a0c"/><ellipse cx="12" cy="56" rx="5" ry="4" fill="#5c3a1c"/><circle cx="36" cy="36" r="5" fill="#8a5a2c"/><circle cx="38" cy="26" r="9" fill="#ff9a1f"/><path d="M38 17q3-5 7-3" stroke="#2f8a3a" stroke-width="3" fill="none"/></symbol>
+ <symbol id="s-hippo" viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="40" ry="32" fill="#9aa0ad" stroke="#fff" stroke-width="5"/><ellipse cx="50" cy="66" rx="26" ry="18" fill="#e6a3a8"/><circle cx="40" cy="62" r="3" fill="#7a3d44"/><circle cx="60" cy="62" r="3" fill="#7a3d44"/><circle cx="34" cy="42" r="4" fill="#1b1d26"/><circle cx="66" cy="42" r="4" fill="#1b1d26"/><circle cx="26" cy="28" r="6" fill="#9aa0ad"/><circle cx="74" cy="28" r="6" fill="#9aa0ad"/><path d="M30 40q6-6 12 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></symbol>
+ <symbol id="s-cat" viewBox="0 0 100 100"><path d="M18 30 26 8 42 24h16l16-16 8 22v30c0 18-14 30-32 30S18 78 18 60z" fill="#ff9a3d" stroke="#fff" stroke-width="5"/><circle cx="38" cy="50" r="9" fill="#fff"/><circle cx="62" cy="50" r="9" fill="#fff"/><circle cx="38" cy="51" r="4" fill="#111"/><circle cx="62" cy="51" r="4" fill="#111"/><path d="M44 66q6 4 12 0" stroke="#7a2e00" stroke-width="3" fill="none"/><path d="M50 60v4" stroke="#7a2e00" stroke-width="3"/></symbol>
+ <symbol id="s-peng" viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="28" ry="38" fill="#1c2033" stroke="#fff" stroke-width="5"/><ellipse cx="50" cy="62" rx="18" ry="28" fill="#f4f6ff"/><circle cx="42" cy="34" r="3" fill="#fff"/><circle cx="58" cy="34" r="3" fill="#fff"/><path d="M46 42h8l-4 6z" fill="#ffb020"/><ellipse cx="40" cy="94" rx="8" ry="3" fill="#ffb020"/><ellipse cx="60" cy="94" rx="8" ry="3" fill="#ffb020"/></symbol>
+ <symbol id="s-moai" viewBox="0 0 100 100"><path d="M30 92V40c0-20 8-32 22-32s20 12 20 30v54z" fill="#8f96a8" stroke="#fff" stroke-width="5"/><path d="M34 38h34" stroke="#5d6476" stroke-width="5"/><path d="M50 40v26h-6" stroke="#5d6476" stroke-width="4" fill="none"/><path d="M40 76h22" stroke="#5d6476" stroke-width="4"/></symbol>
+ <symbol id="s-fire" viewBox="0 0 100 100"><path d="M50 6c6 18 30 28 30 54a30 30 0 0 1-60 0c0-14 8-20 12-30 4 10 10 12 10 12 0-14 2-26 8-36z" fill="#ff5a1f" stroke="#fff" stroke-width="5"/><path d="M50 50c4 8 14 12 14 24a14 14 0 0 1-28 0c0-8 8-12 14-24z" fill="#ffe14d"/></symbol>
+ <symbol id="s-brain" viewBox="0 0 100 100"><path d="M24 70c-14-4-16-24-4-30-4-14 10-26 22-20 6-10 24-10 30 0 14-2 22 12 16 22 10 8 4 28-10 28-4 10-20 12-28 4-10 6-24 4-26-4z" fill="#ff9ec4" stroke="#fff" stroke-width="5"/><path d="M38 34q8 6 4 16M60 30q-6 10 2 18M34 62q10-4 18 2M58 66q6-6 14-2" stroke="#d95c93" stroke-width="3" fill="none"/></symbol>
+ <symbol id="s-shades" viewBox="0 0 100 100"><path d="M8 38h84" stroke="#111" stroke-width="6"/><rect x="12" y="36" width="34" height="24" rx="8" fill="#111" stroke="#fff" stroke-width="4"/><rect x="54" y="36" width="34" height="24" rx="8" fill="#111" stroke="#fff" stroke-width="4"/><path d="M18 42l10 0" stroke="#fff" stroke-width="3" opacity=".7"/></symbol>
+</defs>
+</svg>
+
+<style>
+.deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.stk{position:absolute;width:var(--w,84px);filter:drop-shadow(3px 4px 0 rgba(12,15,46,.35));animation:bob 5s ease-in-out infinite}
+.stk svg{display:block;width:100%;height:auto}
+.tx{position:absolute;font:800 15px/1 Rubik,sans-serif;background:#fff;color:var(--on);padding:8px 12px;border-radius:12px;border:3px solid var(--on);white-space:nowrap;animation:bob 6s ease-in-out infinite}
+.tx.y{background:var(--y)}.tx.p{background:var(--pk);color:#fff}
+@keyframes bob{50%{transform:translateY(-8px) rotate(var(--r,0deg))}0%,100%{transform:rotate(var(--r,0deg))}}
+.wide{display:none}@media(min-width:1240px){.wide{display:block}}
+.mid{display:none}@media(min-width:700px){.mid{display:block}}
+</style>
+<div class="deco" aria-hidden="true">
+ <div class="stk mid" style="left:4%;top:28px;--w:74px;--r:-10deg"><svg viewBox="0 0 100 100"><use href="#s-capy"/></svg></div>
+ <div class="stk mid" style="right:5%;top:24px;--w:70px;--r:8deg;animation-delay:-2s"><svg viewBox="0 0 100 100"><use href="#s-hippo"/></svg></div>
+ <span class="tx y mid" style="left:14%;top:120px;--r:-6deg">6 7</span>
+ <span class="tx p mid" style="right:15%;top:118px;--r:5deg;animation-delay:-3s">+1000 aura</span>
+ <div class="stk wide" style="left:1.5%;top:340px;--w:80px;--r:6deg;animation-delay:-1s"><svg viewBox="0 0 100 100"><use href="#s-cat"/></svg></div>
+ <span class="tx wide" style="left:2%;top:470px;--r:-4deg">fanum tax</span>
+ <div class="stk wide" style="left:3%;top:560px;--w:68px;--r:-8deg;animation-delay:-4s"><svg viewBox="0 0 100 100"><use href="#s-moai"/></svg></div>
+ <span class="tx y wide" style="left:1%;top:700px;--r:5deg">lock in</span>
+ <div class="stk wide" style="right:2%;top:330px;--w:76px;--r:-6deg;animation-delay:-2.5s"><svg viewBox="0 0 100 100"><use href="#s-peng"/></svg></div>
+ <span class="tx wide" style="right:1.5%;top:460px;--r:6deg">it's giving</span>
+ <div class="stk wide" style="right:3%;top:540px;--w:70px;--r:8deg;animation-delay:-1.5s"><svg viewBox="0 0 100 100"><use href="#s-brain"/></svg></div>
+ <span class="tx p wide" style="right:2%;top:680px;--r:-5deg">crine</span>
+ <div class="stk wide" style="left:2%;top:800px;--w:60px;animation-delay:-3.5s"><svg viewBox="0 0 100 100"><use href="#s-fire"/></svg></div>
+ <div class="stk wide" style="right:2.5%;top:790px;--w:84px;--r:-4deg"><svg viewBox="0 0 100 100"><use href="#s-shades"/></svg></div>
+</div>
+
+<style>
+header{position:relative;z-index:1;padding:36px 16px 28px;text-align:center;color:#fff}
+.logo{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(38px,9vw,60px);line-height:1;margin:0;text-shadow:4px 4px 0 var(--pk)}
+.logo span{background:var(--y);color:var(--on);padding:0 .12em;border-radius:8px;text-shadow:none;display:inline-block;transform:rotate(-3deg)}
+.tag{margin:14px auto 0;max-width:30em;font-weight:500;font-size:17px;opacity:.95}
+</style>
+<header>
+  <h1 class="logo">MEME<span>ILLION</span></h1>
+  <p class="tag">Name the meme nobody else thinks of. Every rare answer pushes your aura higher.</p>
+</header>
+
+<style>
+.grid{position:relative;z-index:1;display:grid;gap:22px;max-width:1040px;margin:0 auto;padding:0 16px 32px}
+@media(min-width:900px){.grid{grid-template-columns:340px minmax(0,1fr);align-items:start}.climb{position:sticky;top:20px}}
+.climb{background:var(--card);border-radius:22px;border:3px solid var(--on);overflow:hidden}
+.scene{position:relative;height:250px;background:#3d6bff}
+@media(min-width:900px){.scene{height:430px}}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+#world{transition:transform 1.2s cubic-bezier(.3,1.4,.5,1)}
+#hero{animation:float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes float{50%{translate:0 -6px}}
+.pt{opacity:0;transition:opacity .5s}.pt.on{opacity:1}
+#hero.pop{animation:pop .6s}
+@keyframes pop{40%{scale:1.18}}
+.plus{position:absolute;left:50%;top:40%;transform:translateX(-50%);font:400 30px Bungee,sans-serif;color:var(--y);text-shadow:3px 3px 0 var(--on);pointer-events:none;animation:rise 1.4s ease-out forwards;white-space:nowrap}
+@keyframes rise{from{opacity:0;translate:0 20px}20%{opacity:1}to{opacity:0;translate:0 -70px}}
+.unlock{position:absolute;left:12px;right:12px;bottom:12px;background:var(--y);color:var(--on);border:3px solid var(--on);border-radius:12px;padding:6px 10px;font-weight:800;font-size:14px;text-align:center;opacity:0;transform:translateY(10px);transition:.35s}
+.unlock.on{opacity:1;transform:none}
+.meter{padding:16px 18px 18px}
+.meter .n{font:400 30px/1 Bungee,sans-serif;margin:0}
+.meter .l{font-weight:700;margin:6px 0 10px}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.prog b{display:block;height:100%;background:var(--pk);transition:width .8s}
+.meter .nx{font-size:14px;color:var(--soft);margin:8px 0 0}
+.live{font-size:13px;color:var(--soft);margin:10px 0 0}
+</style>
+<div class="grid">
+<aside class="climb" aria-label="Your aura climb">
+ <div class="scene">
+  <svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <g id="world">
+    <rect x="0" y="-1120" width="300" height="1540" fill="url(#sky)"/>
+    <g id="stars"></g>
+    <circle cx="70" cy="-760" r="34" fill="#ff8a3d"/><ellipse cx="70" cy="-760" rx="58" ry="12" fill="none" stroke="#ffd7a8" stroke-width="5" transform="rotate(-18 70 -760)"/>
+    <circle cx="232" cy="-990" r="26" fill="#eef0ff"/><circle cx="224" cy="-996" r="5" fill="#cfd3ea"/><circle cx="240" cy="-982" r="4" fill="#cfd3ea"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="60" cy="160" rx="44" ry="16"/><ellipse cx="88" cy="150" rx="30" ry="18"/><ellipse cx="236" cy="40" rx="48" ry="16"/><ellipse cx="210" cy="30" rx="28" ry="16"/><ellipse cx="80" cy="-110" rx="50" ry="15"/><ellipse cx="240" cy="-240" rx="40" ry="13"/></g>
+    <g fill="#16206e"><rect x="0" y="300" width="46" height="80"/><rect x="50" y="270" width="40" height="110"/><rect x="96" y="318" width="36" height="62"/><rect x="176" y="290" width="44" height="90"/><rect x="226" y="262" width="34" height="118"/><rect x="264" y="310" width="36" height="70"/></g>
+    <g fill="#ffe14d" opacity=".85"><rect x="58" y="282" width="6" height="6"/><rect x="74" y="300" width="6" height="6"/><rect x="186" y="302" width="6" height="6"/><rect x="234" y="276" width="6" height="6"/><rect x="246" y="298" width="6" height="6"/><rect x="10" y="314" width="6" height="6"/></g>
+    <rect x="0" y="372" width="300" height="48" fill="#0c124a"/>
+    <g font-family="Rubik,sans-serif" font-size="11" font-weight="700" fill="#fff" opacity=".75" text-anchor="end">
+     <text x="292" y="396">GROUND FLOOR</text><text x="292" y="236">ROOFTOPS</text><text x="292" y="84">CLOUD 9</text><text x="292" y="-70">JET STREAM</text><text x="292" y="-370">ORBIT</text><text x="292" y="-670">DEEP SPACE</text><text x="292" y="-1060">THE MEMEILLION</text>
+    </g>
+   </g>
+   <g id="hero" transform="translate(150 232)">
+    <circle class="pt" data-l="5" r="96" fill="url(#glow)"/>
+    <g class="pt" data-l="6"><path d="M-56 50c-10-20 0-34 6-44 2 14 14 18 14 32 0 10-8 16-20 12z" fill="#ff5a1f"/><path d="M56 50c10-20 0-34-6-44-2 14-14 18-14 32 0 10 8 16 20 12z" fill="#ff5a1f"/><path d="M-48 48c-4-10 0-16 4-22 2 8 8 10 6 18z" fill="#ffe14d"/><path d="M48 48c4-10 0-16-4-22-2 8-8 10-6 18z" fill="#ffe14d"/></g>
+    <ellipse cx="-18" cy="58" rx="14" ry="7" fill="#0c0f2e"/><ellipse cx="18" cy="58" rx="14" ry="7" fill="#0c0f2e"/>
+    <ellipse id="body" rx="46" ry="56" fill="#b9bdd0" stroke="#0c0f2e" stroke-width="4"/>
+    <ellipse cx="-16" cy="-24" rx="12" ry="18" fill="#fff" opacity=".25"/>
+    <g class="pt" data-l="4"><path d="M-40-26Q-38-62 0-62T40-26Z" fill="#ff3d8b" stroke="#0c0f2e" stroke-width="4"/><path d="M30-34h26v9H34z" fill="#ff3d8b" stroke="#0c0f2e" stroke-width="4"/></g>
+    <circle cx="-15" cy="-8" r="5" fill="#0c0f2e"/><circle cx="15" cy="-8" r="5" fill="#0c0f2e"/>
+    <path id="mouth" d="M-12 18h24" stroke="#0c0f2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g class="pt" data-l="2"><path d="M-40-14H40" stroke="#0c0f2e" stroke-width="4"/><rect x="-36" y="-20" width="30" height="20" rx="7" fill="#0c0f2e"/><rect x="6" y="-20" width="30" height="20" rx="7" fill="#0c0f2e"/><path d="M-30-14h10M12-14h10" stroke="#fff" stroke-width="3" opacity=".7"/></g>
+    <g class="pt" data-l="3"><path d="M-30 22Q0 50 30 22" stroke="url(#gold)" stroke-width="6" fill="none"/><circle cy="44" r="9" fill="url(#gold)" stroke="#0c0f2e" stroke-width="2"/><text y="48" text-anchor="middle" font-family="Bungee,sans-serif" font-size="11" fill="#0c0f2e">A</text></g>
+    <path class="pt" data-l="7" d="M-26-58-20-84-8-68 0-90 8-68 20-84 26-58Z" fill="url(#gold)" stroke="#0c0f2e" stroke-width="3"/>
+   </g>
+  </svg>
+  <div id="fx"></div>
+  <div class="unlock" id="unlock"></div>
+ </div>
+ <div class="meter">
+  <p class="n" id="aura">0 aura</p>
+  <p class="l" id="lvl">NPC mode</p>
+  <div class="prog"><b id="prog" style="width:0"></b></div>
+  <p class="nx" id="next">Next look: Woke up at 40 aura</p>
+  <p class="live" id="live">Rarity: starter estimates</p>
+ </div>
+</aside>
+
+<style>
+#app{background:var(--card);border-radius:22px;padding:clamp(22px,4vw,36px);border:3px solid var(--on);box-shadow:8px 8px 0 var(--on);min-height:430px}
+.k{font-size:14px;font-weight:700;color:var(--soft);margin:0 0 8px}
+h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.hint{color:var(--soft);margin:0 0 22px}
+.btn{min-height:50px;padding:10px 22px;border-radius:14px;border:3px solid var(--on);background:var(--y);color:var(--on);font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--on);transition:transform .08s}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--on)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn.sm{min-height:44px;padding:6px 16px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.dots{display:flex;gap:6px;margin-bottom:20px}
+.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.dots i.d{background:var(--soft)}.dots i.c{background:var(--pk)}
+.timer{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.timer b{display:block;height:100%;background:linear-gradient(90deg,#ff3d8b,#ffe14d);width:100%}
+.timer b.low{background:#ff3d8b;animation:blink .5s infinite alternate}@keyframes blink{to{opacity:.55}}
+.secs{font-weight:800;font-size:14px;text-align:right;margin:6px 0 16px;font-variant-numeric:tabular-nums}
+form{display:flex;gap:10px;flex-wrap:wrap}
+form input{flex:1 1 220px;min-height:54px;font-size:18px;padding:10px 16px;border-radius:14px;border:3px solid var(--edge);background:var(--card);color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+form input:focus{border-color:#ffc83d;box-shadow:0 0 0 4px rgba(255,200,61,.3)}
+form input.bad{animation:shake .35s;border-color:var(--pk);box-shadow:0 0 0 4px rgba(255,61,139,.25)}
+.qhead{position:relative;background:var(--qc);color:#0c0f2e;border:3px solid #0c0f2e;border-radius:18px;padding:18px 112px 18px 20px;margin-bottom:20px;overflow:hidden;box-shadow:4px 4px 0 #0c0f2e}
+.qhead h2{margin:0 0 6px}.qk{font-size:14px;font-weight:800;margin:0 0 6px;opacity:.75}.qh{margin:0;font-weight:500;opacity:.8}
+.qs{position:absolute;right:8px;bottom:-8px;width:100px;height:100px;transform:rotate(10deg)}
+@media(max-width:520px){.qhead{padding-right:78px}.qs{width:72px;height:72px}}
+.dym{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:light-dark(#fff6c7,#2b2f6e);border:2px dashed #ffc83d;font-size:16px}
+.dyb{display:flex;gap:8px}.dym[hidden]{display:none}
+.rhead{background:var(--qc);color:#0c0f2e;border:3px solid #0c0f2e;border-radius:18px;padding:18px 20px;box-shadow:4px 4px 0 #0c0f2e;animation:land .45s cubic-bezier(.3,1.5,.5,1)}
+.rhead .badge{background:#fff;border-color:#0c0f2e;color:#0c0f2e}.rhead .big{color:#0c0f2e}.rsm{margin:2px 0 0;font-size:15px;opacity:.8}
+@keyframes land{from{transform:scale(.85) rotate(-2deg);opacity:0}}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+#conf i{position:absolute;top:-14px;width:10px;height:14px;border-radius:2px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--rz))}}
+@keyframes shake{25%{translate:-8px}75%{translate:8px}}
+.msg{min-height:24px;margin:10px 0 0;font-weight:700;color:var(--pk)}
+.tried{font-size:14px;color:var(--soft);margin:4px 0 0}
+.badge{display:inline-block;font-weight:800;padding:6px 14px;border-radius:999px;border:3px solid var(--on);color:var(--on);transform:rotate(-2deg)}
+.big{font-family:Bungee,Impact,sans-serif;font-size:clamp(44px,11vw,64px);line-height:1;margin:12px 0 6px}
+.you{font-size:20px;font-weight:700;margin:4px 0 2px;overflow-wrap:anywhere}
+.list{margin:10px 0 0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.list li.me{font-weight:800}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar b{display:block;height:100%}
+.pct{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft)}
+.sub{font-weight:800;font-size:15px;margin:26px 0 0}
+.share{background:var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:15px;margin-top:18px}
+.note{font-size:13px;color:var(--soft);margin:18px 0 0}
+.toprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
+.cdl{display:inline-flex;align-items:center;gap:6px;margin:0;background:var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.cdl b{font-variant-numeric:tabular-nums;color:var(--pk)}
+.tt{font-style:normal;font-size:11px;font-weight:800;color:#0c0f2e;padding:1px 7px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.memb{margin-top:24px;padding:16px;border-radius:16px;background:#ff3d8b;color:#fff;border:3px solid #0c0f2e;box-shadow:4px 4px 0 #0c0f2e}
+.memt{font:400 15px/1.1 Bungee,Impact,sans-serif;margin:0 0 8px;opacity:.9}
+.memans{font:400 clamp(24px,6vw,32px)/1.1 Bungee,Impact,sans-serif;margin:0 0 6px;overflow-wrap:anywhere}
+.memb.got{background:#ffe14d;color:#0c0f2e;animation:land .5s cubic-bezier(.3,1.5,.5,1)}
+.memb .rsm{opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{background:#fff;color:#0c0f2e;font-weight:700;font-size:14px;padding:5px 11px;border-radius:999px;border:2px solid #0c0f2e}
+.chips span.me{background:#ffe14d}.chips span.more{background:transparent;color:#fff;border-style:dashed;border-color:#fff}
+.allans{margin-top:18px}
+.allans summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.allans summary::-webkit-details-marker{display:none}
+.allans summary::before{content:"+";display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--y);color:#0c0f2e;border:2px solid #0c0f2e}
+.allans[open] summary::before{content:"−"}
+.scrollbox{max-height:360px;overflow-y:auto;border:2px solid var(--line);border-radius:14px;padding:0 14px;margin-top:8px;overscroll-behavior:contain}
+.scrollbox .list{margin:0}.scrollbox .list li:first-child{border-top:0}
+.how{margin:0;padding-left:20px;color:var(--soft)}.how li{margin-bottom:6px}
+</style>
+<main id="app" aria-live="polite"></main>
+<div id="conf" aria-hidden="true"></div>
+</div>
+
+<style>
+.info{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:8px 16px 48px;color:#fff}
+.info h3{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:20px;margin:0 0 12px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.tiers li{background:rgba(255,255,255,.1);border-radius:14px;padding:12px;border:2px solid rgba(255,255,255,.2)}
+.tiers b{display:inline-block;color:var(--on);padding:2px 10px;border-radius:999px;font-size:13px}
+.tiers span{display:block;font-size:14px;margin-top:6px;opacity:.9}
+</style>
+<section class="info"><h3>Rarity tiers</h3><ul class="tiers" id="tiers"></ul>
+<footer style="margin-top:32px;font-size:14px;opacity:.85">Memeillion · new prompts every day at midnight · a fan-made meme game, not affiliated with Krillion.</footer></section>
+
+<script>
+{
+const STANDALONE=!(window.claude&&window.claude.use);
+const P=[
+{id:"ib",q:"Name an Italian brainrot character",h:"Tralalero and the gang",a:"Tralalero Tralala|22|tralalero;Tung Tung Tung Sahur|20|tung tung/tung tung sahur/tung tung tung/sahur;Bombardiro Crocodilo|15|bombardiro/bombardino crocodilo/bombardilo crocodilo;Ballerina Cappuccina|10|ballerina/ballerina capuchina/cappuccina;Brr Brr Patapim|7|patapim;Chimpanzini Bananini|6|chimpanzini;Lirili Larila|4|lirili;Cappuccino Assassino|4|;Trippi Troppi|2.5|;Boneca Ambalabu|2|boneca/ambalabu;Udin Din Din Din Dun|1.5|udin/udin din din dun;Bombombini Gusini|1.2|bombombini;Ta Ta Ta Ta Sahur|0.8|tatata sahur/ta ta ta sahur;Frigo Camelo|0.8|frigo camello;Bobritto Bandito|0.6|bobrito bandito;La Vaca Saturno Saturnita|0.6|vaca saturno/saturno saturnita;Glorbo Fruttodrillo|0.5|glorbo;Orangutini Ananasini|0.4|orangutini;Burbaloni Luliloli|0.3|burbaloni;Il Cacto Hipopotamo|0.3|cacto hipopotamo;Graipussi Medussi|0.2|graipussi;Tracotucotulu Delapeladustuz|0.1|tracotucotulu;Cocofanto Elefanto|0.4|cocofanto;Girafa Celestre|0.4|girafa celeste;Pot Hotspot|0.5|;Ballerino Lololo|0.3|;Espressona Signora|0.3|;Matteo|0.4|;Tric Trac Baraboom|0.2|;Los Tralaleritos|0.3|;La Grande Combinasion|0.3|la grande combinazione;Chef Crabracadabra|0.3|;Tim Cheese|0.3|;Rhino Toasterino|0.2|;Trulimero Trulicina|0.3|;Spaghetti Tualetti|0.3|;Chicleteira Bicicleteira|0.3|chicleteira;Dragon Cannelloni|0.3|;Zibra Zubra Zibralini|0.2|zibra zubra;Tigrrullini Watermellini|0.2|;Svinino Bombondino|0.2|;Job Job Job Sahur|0.2|;Nuclearo Dinossauro|0.2|;Strawberry Elephant|0.3|;Bananita Dolphinita|0.2|"},
+{id:"sl",q:"Name a Gen Alpha slang word",h:"What your little cousin says at dinner",a:"Skibidi|16|;Rizz|15|rizzler;Six seven|10|67/6 7/sixseven;Sigma|10|;Aura|7|aura points;Ohio|6|;Fanum tax|5|fanum;Mewing|4|mew;Mogging|3|mog/mogged;Sus|3|sussy;Cooked|2|;Chopped|2|;Delulu|2|;Bussin|1.5|;NPC|1.5|;Glazing|1.5|glaze/glazer;Crash out|1.2|crashout;Yapping|1.2|yap/yapper;Unc|1|;Clanker|1|clankers;Lock in|1|locked in;Skill issue|1|;Mid|1|;Slay|1|;Brainrot|1|;Cap|1|no cap;Aura farming|0.8|;Lowkey|0.8|;Goated|0.7|;Tweaking|0.6|tweakin;Larping|0.5|larp/larper;Ick|0.5|the ick;Bet|0.5|;Sheesh|0.5|;Framemog|0.4|framemogging/framemogged;Opp|0.4|;It's giving|0.4|;Ate|0.4|;Crine|0.3|son im crine/im crine;Scuba|0.3|;Jit|0.3|;Quiet on the creek|0.1|;Clock it|0.2|;Twin|0.6|;Fr|0.6|frfr/for real;Ong|0.5|on god;Icl|0.3|i cant lie;Baddie|0.4|;Nonchalant|0.6|chalant;Side quest|0.4|;Canon event|0.4|;Main character|0.4|;Lore|0.3|;Big back|0.4|;Lil bro|0.6|lilbro;Blud|0.6|;Gng|0.3|gang;Chat|0.4|chat is this real;Pookie|0.5|;Demure|0.4|very demure;Bombastic side eye|0.3|;Touch grass|0.4|;Tuff|0.5|;Peak|0.5|;Cooking|0.4|cookin/let him cook;Fein|0.3|;Goofy|0.4|goofy ahh;Rage bait|0.3|ragebait;Mogger|0.3|;Chud|0.6|;Brokie|0.4|"},
+{id:"an",q:"Name a meme animal",h:"Cats, dogs, one very famous baby hippo",a:"Doge|16|shiba/doge dog;Grumpy Cat|9|;Moo Deng|8|baby hippo/hippo;Nyan Cat|7|;Chill Guy|6|chill guy dog;Nihilist Penguin|4|penguin/nihilistic penguin;Big Floppa|4|floppa;Pop Cat|4|popcat;OIIA Cat|3|oia cat/spinning cat/oiiaoiia cat;Capybara|3|capybaras;Keyboard Cat|3|;Maxwell the Cat|3|maxwell;Banana Cat|2.5|crying banana cat;Cheems|2.5|;Huh Cat|2|;Smudge the Cat|2|smudge/table cat;Sad Hamster|2|hamster;Pesto the Penguin|1.5|pesto;Chipi Chipi Cat|1.5|chipi chipi/dubi dubi cat;Pedro the Raccoon|1.5|pedro/raccoon;Bingus|1.2|;Polite Cat|1|;Beluga|1|beluga cat;Bongo Cat|1|;Long Cat|0.8|longcat;Vibing Cat|0.8|cat vibing;Thinking Monkey|0.8|monkey thinking;Walter|0.6|walter dog;Sad Cat|0.5|;Hampter|0.6|;Harambe|0.8|;Happy Cat|0.8|happy happy happy cat;Swole Doge|0.5|buff doge;Crab Rave|0.6|crab;Goose|0.5|untitled goose/peace was never an option;Shoebill|0.3|;Dancing Rat|0.3|rat dance;Thumbs Up Cat|0.4|;Lil Bub|0.3|;Ceiling Cat|0.3|;Spinning Fish|0.3|;El Gato|0.3|;Uh Dog|0.3|;Apple Cat|0.3|;Cat Laughing|0.3|laughing cat;Smurf Cat|1.2|smurfcat/shailushai/we live we love we lie;Pnut the Squirrel|0.4|peanut the squirrel/pnut;Haggis|0.1|haggis the hippo;Silly Cat|0.3|"},
+{id:"mx",q:"Name a word that ends in -maxxing",h:"Any real maxxing counts",re:/^[a-z]+max{1,2}ing$/,unk:0.9,a:"Looksmaxxing|35|looksmaxing;Sleepmaxxing|10|sleepmaxing;Auramaxxing|8|auramaxing;Rizzmaxxing|7|rizzmaxing;Sigmamaxxing|4|;Moneymaxxing|3|;Jestermaxxing|3|;Gymmaxxing|3|;Heightmaxxing|2|;Skinmaxxing|2|;Studymaxxing|1|;Yapmaxxing|1|;Hydrationmaxxing|1|;Framemaxxing|0.4|;Mewmaxxing|0.6|;Jawmaxxing|0.6|;Fitmaxxing|0.6|;Stylemaxxing|0.5|;Fashionmaxxing|0.4|;Mogmaxxing|0.4|;Grindmaxxing|0.4|;Chillmaxxing|0.4|;Hairmaxxing|0.4|;Brainmaxxing|0.3|;Wealthmaxxing|0.3|;Rotmaxxing|0.1|"},
+{id:"gm",q:"Name a game kids won't stop playing",h:"The tablet is never free",a:"Fortnite|20|fortnight/fort nite;Roblox|20|;Minecraft|18|;Steal a Brainrot|4|;Grow a Garden|4|;Among Us|3|;Subway Surfers|3|;Brawl Stars|3|;Geometry Dash|2|;Gorilla Tag|2|;Five Nights at Freddy's|2|fnaf/five nights at freddys;99 Nights in the Forest|1.5|99 nights;Poppy Playtime|1.5|;Blox Fruits|1.2|;Adopt Me|1|;Brookhaven|1|;Dress to Impress|1|dti;Clash Royale|1|;Call of Duty|1|cod/warzone;EA FC|1|fifa/fc 25/fc 26;GTA|1|gta 5/gta v/grand theft auto;Doors|0.6|;Fall Guys|0.6|;Rocket League|0.6|;Bedwars|0.5|;Murder Mystery 2|0.5|mm2;Garten of Banban|0.4|;Rainbow Friends|0.4|;Pet Simulator 99|0.3|pet sim 99/pet simulator;Slap Battles|0.3|;Piggy|0.3|;Jailbreak|0.3|;Valorant|0.6|;Overwatch|0.4|;Apex Legends|0.4|apex;Pokemon|1|pokemon go;Mario Kart|1|;Super Mario|0.6|mario;Smash Bros|0.6|super smash bros;Zelda|0.4|;Terraria|0.4|;Stardew Valley|0.4|;Animal Crossing|0.5|;Candy Crush|0.4|;Clash of Clans|0.6|;Temple Run|0.4|;Fruit Ninja|0.3|;Hill Climb Racing|0.3|;Royale High|0.3|;Arsenal|0.3|;Evade|0.3|;Tower of Hell|0.4|;Da Hood|0.4|;Dandy's World|0.5|dandys world;Fisch|0.4|;Blade Ball|0.4|;The Strongest Battlegrounds|0.4|tsb/strongest battlegrounds;Dead Rails|0.4|;Forsaken|0.4|;Bloxburg|0.6|welcome to bloxburg;Marvel Rivals|0.5|;Peak|0.4|;REPO|0.4|r.e.p.o;Schedule 1|0.3|schedule one;Granny|0.4|;Hello Neighbor|0.3|;Baldi's Basics|0.3|baldi;Hollow Knight|0.3|silksong;Stumble Guys|0.5|;Toca Boca|0.5|toca life;Lethal Company|0.3|;Chained Together|0.3|;Pou|0.1|;Talking Tom|0.3|"},
+{id:"fm",q:"Name a classic meme format",h:"The ones the Great Meme Reset wanted back",a:"Distracted Boyfriend|13|distracted bf/distracted bae;This Is Fine|10|this is fine dog;Drake Meme|10|drake/drakeposting/drake hotline bling;Woman Yelling at Cat|9|;Stonks|7|;Trollface|6|troll face;Gigachad|6|chad;Surprised Pikachu|5|;Galaxy Brain|3|expanding brain;Wojak|3|;Pepe|3|pepe the frog;Rickroll|2.5|rick roll/rickrolling;Is This a Pigeon|2.5|;Two Buttons|2|;Change My Mind|2|;Hide the Pain Harold|2|harold;Mocking SpongeBob|2|spongebob mocking;Success Kid|1.5|;Harambe|1.2|;Disaster Girl|1.2|;Side Eye Chloe|1|;Coffin Dance|1|;Awkward Black Kid|0.6|;Roll Safe|0.8|think about it guy;Soyjak|0.8|;Gru's Plan|0.8|gru plan/grus plan;Quandale Dingle|0.6|;Bernie Mittens|0.6|bernie;Arthur Fist|0.6|;They Don't Know|0.6|they dont know;Panik Kalm|0.6|panik kalm panik;Always Has Been|0.6|;Kombucha Girl|0.5|;UNO Draw 25|0.5|draw 25;Monkey Puppet|0.4|;Doomer|0.4|;Sad Pablo|0.3|;Spider-Man Pointing|1|spiderman pointing;Uno Reverse|0.8|uno reverse card;Buff Doge vs Cheems|0.8|swole doge vs cheems;Trade Offer|0.6|;Blinking White Guy|0.6|blinking guy;Confused Math Lady|0.6|math lady;Batman Slapping Robin|0.6|;Kermit Tea|0.6|but thats none of my business;Rage Comics|0.6|rage face;Bad Luck Brian|0.4|;Forever Alone|0.4|;Leo Cheers|0.5|leonardo dicaprio cheers;Confused Mr Krabs|0.5|mr krabs blur;Ight Imma Head Out|0.5|;Who Would Win|0.5|;Tuxedo Winnie the Pooh|0.5|fancy pooh;Anakin and Padme|0.5|for the better right;One Does Not Simply|0.5|;Ancient Aliens|0.4|aliens guy;Evil Kermit|0.4|;Epic Handshake|0.4|;Elmo Rise|0.4|elmo fire;Crying Jordan|0.4|;Skeleton Waiting|0.4|;Average Fan vs Average Enjoyer|0.4|average enjoyer;Not Sure If|0.4|futurama fry;Me Gusta|0.3|;Y U No|0.3|;Handsome Squidward|0.3|;Left Exit 12|0.3|;Chuckles Im in Danger|0.3|;Philosoraptor|0.1|"},
+{id:"in",q:"Name an insult Gen Alpha would use",h:"Lunch table roasts only",a:"NPC|11|;Mid|7|;L|6|take the l/huge l/massive l;Ratio|5|ratioed;Cooked|5|;Chopped|5|;Cringe|5|;Beta|4|;Unc|4|;Skill issue|4|;Touch grass|3|;Bozo|3|;Clanker|3|clankers;No aura|3|negative aura/minus aura/-1000 aura/lost aura;Ohio|2|;Goofy|2|goofy ahh;Bum|2|;Noob|2|;Larper|1.5|larp/larping;Bot|1.5|;Clown|1.5|;Sus|1.2|;Delulu|1.2|;Glazer|1|;Yapper|1|;Loser|1|;Nerd|1|;Lame|0.6|;Tweaking|0.6|;Pick me|0.5|;Framemogged|0.4|;Dork|0.4|;Brainrot|0.4|;Fanum taxed|0.3|;Crusty|0.3|;Low taper fade|0.3|;Polyester|0.1|;Boomer|1|ok boomer;Simp|0.8|;Tryhard|0.8|try hard;Corny|0.8|;Trash|0.8|;Washed|0.8|;Lil bro|0.8|lilbro;Karen|0.6|;Fraud|0.6|;Sweat|0.6|sweaty;Default skin|0.6|default;Bacon hair|0.6|bacon;Skibidi|0.6|;Blud|0.4|;Basic|0.4|;Weirdo|0.4|;Ragebait|0.4|rage bait;Opp|0.4|;Dusty|0.3|;Musty|0.3|;Doodoo|0.3|;Jit|0.3|;Ohio final boss|0.3|;Chud|1.5|chuds;Brokie|0.8|broke;Nobody Asked|0.6|who asked;Your Mom|0.6|ur mom/yo mama;Cry About It|0.6|cry abt it;Crybaby|0.4|;Normie|0.4|;Goober|0.4|;Idiot|0.4|;Stay Mad|0.4|;Dumb|0.3|;Stupid|0.3|;Weeb|0.3|;Dweeb|0.3|;Goblin|0.3|;Gremlin|0.3|;Cornball|0.3|;Hater|0.3|;Jerk|0.2|"},
+{id:"gd",q:"Name a word that means something is really good",h:"Not 'good'. Try harder.",a:"Fire|14|;Bussin|11|;Goated|10|goat;Peak|7|;Slaps|6|;W|5|;Lit|4|;Valid|3|;Based|3|;Tuff|2.5|tough;Hits different|2|;Cooking|2|cookin;Ate|2|;Sheesh|2|;Slay|2|;Cinema|1.5|absolute cinema;Gas|1.5|;Sick|1.5|;Banger|1.5|;Heat|1.2|;Elite|1|;Drip|1|;Cracked|1|;Iconic|1|;Dope|1|;Goes hard|1|hard;Aura|0.8|;Legendary|0.8|;A vibe|0.8|vibe/vibes;Insane|0.8|;Crazy|0.8|;Clean|0.6|;Godly|0.5|;Chef's kiss|0.4|chefs kiss;Fye|0.4|;Top tier|0.4|s tier;Certified|0.4|;Mother|0.3|;Immaculate|0.3|;Unmatched|0.3|;Cool|3|;Awesome|2|;Amazing|1.5|;Great|1|;Epic|1|;Swag|0.6|swaggy;Cold|0.6|ice cold;Bomb|0.6|da bomb;Pog|0.6|poggers;OP|0.5|overpowered;Fresh|0.4|;Dank|0.4|;Rad|0.4|;Sigma|0.4|;Mint|0.3|;Raw|0.3|;Wavy|0.3|;Litty|0.3|;Snatched|0.3|;Unreal|0.3|;Wicked|0.3|;Ten out of ten|0.3|10/10/10 out of 10;Gnarly|0.2|;Tubular|0.2|;Nice|1|noice;Sweet|0.6|;Dub|0.5|big w/massive w;Masterpiece|0.4|;Kino|0.4|;Clutch|0.4|;Hype|0.4|;Neat|0.4|;Excellent|0.4|;Fantastic|0.4|;Incredible|0.4|;On point|0.4|;Eats|0.4|ate it up/ate and left no crumbs;Groovy|0.3|;Solid|0.3|;Turnt|0.3|;Brilliant|0.3|;Perfection|0.3|perfect;Elite ball knowledge|0.1|;Serve|0.3|served;No notes|0.3|;Tight|0.2|;Boss|0.2|;Killer|0.2|;Gagged|0.2|;Smacks|0.2|smack;Phenomenal|0.2|;Spectacular|0.2|;Stellar|0.2|;Majestic|0.2|;Divine|0.2|;Outstanding|0.2|;Superb|0.2|;Sublime|0.2|"},
+{id:"sk",q:"Name a Skibidi Toilet character",h:"Toilets vs. the Alliance",a:"Skibidi Toilet|20|skibidi;Cameraman|18|camera man;Speakerman|14|speaker man;TV Man|12|tvman;Titan Cameraman|6|;Titan Speakerman|5|;Titan TV Man|5|titan tvman;G-Man Toilet|4|gman/g man/g-man;Astro Toilet|2|;Plungerman|1.5|plunger man;Titan Clockman|1.5|clockman;Large Cameraman|1|;Camerawoman|1|;TV Woman|1|tvwoman;Titan Drillman|0.6|drillman;Upgraded Titan Speakerman|0.6|;Scientist Toilet|0.6|;Speakerwoman|0.5|;DJ Toilet|0.5|;Detainer Astro|0.4|;Spider Toilet|0.4|;Strider Cameraman|0.4|;Mutant Toilet|0.3|;Secret Agent|0.3|;Astro Juggernaut|0.1|;Large Speakerman|0.6|;Large TV Man|0.6|large tvman;Upgraded Titan TV Man|0.4|"},
+{id:"dn",q:"Name a viral dance or move",h:"Seen in every school hallway",a:"The Griddy|14|griddy;Floss|11|flossing;Six Seven|7|67/6 7/six seven hands;Default Dance|7|default;Dab|5|dabbing;Aura Farming|4|boat kid/boat dance/aura farming dance;Orange Justice|3|;Renegade|3|;Take the L|3|;Whip Nae Nae|3|nae nae/whip;Hit the Woah|3|woah;Shuffle|2|;Worm|2|the worm;Skibidi Dance|2|;Scuba|1.5|scuba dance;Apple Dance|1.5|;Wednesday Dance|1.2|;Hype|1|hype dance;Electric Slide|1|;Macarena|1|;Gangnam Style|1|;Carlton|1|;Moonwalk|1|;Robot|1|;Cha Cha Slide|1|;Shoot|0.8|shoot dance;Smurf|0.6|;Get Sturdy|0.6|sturdy;Billy Bounce|0.6|;Milly Rock|0.6|;Jerk|0.4|;Rizz Party|0.4|;Chicken Wing|0.3|;Electro Shuffle|0.6|;Cupid Shuffle|0.5|;Harlem Shake|0.5|;YMCA|0.6|;Running Man|0.4|;Toosie Slide|0.4|;Savage Dance|0.4|;Cotton Eye Joe|0.4|;Chicken Dance|0.4|;Breakdance|0.4|breakdancing;Chipi Chipi Chapa Chapa|0.4|;Thriller|0.3|;Crank That|0.3|superman dance;Jiggle Jiggle|0.3|;Wobble|0.3|;Backflip|0.3|;Bye Bye Bye|0.3|;Jumpstyle|0.2|;Tutting|0.2|;Laxed Siren|0.1|siren beat"},
+{id:"sd",q:"Name a meme sound effect",h:"The edit is nothing without it",a:"Vine Boom|17|boom;Bruh|10|bruh sound;Metal Pipe|8|metal pipe falling;Oof|7|roblox oof;Fart Reverb|5|reverb fart;Sad Violin|3|;Curb Your Enthusiasm|3|curb;Six Seven|2|doot doot/67;Coffin Dance|2|;Among Us|2|emergency meeting;Taco Bell Bong|2|taco bell;Emotional Damage|2|;MLG Airhorn|2|airhorn/air horn;Rizz Sound|2|rizz;Anime Wow|1.5|wow;Discord Ping|1.5|discord notification;Windows Error|1.2|;Sheesh|1.2|;Dun Dun Dun|1.2|;John Cena|1.2|and his name is john cena;Spongebob Fail|1|boowomp;FBI Open Up|1|;Skibidi|1|;OIIA|1|oiia cat;Augh|0.8|;Huh|0.8|;Crickets|0.8|;Bonk|0.6|;Goofy Ahh|0.6|;Mission Failed|0.6|;Minecraft Damage|0.6|minecraft oof;Illuminati|0.6|x files;Should I Stay or Should I Go|0.4|;Ack|0.4|;Rimshot|0.4|;Nope|0.4|;Flashbang|0.3|;To Be Continued|0.8|roundabout;Siuu|0.8|siu;Hehehe Haw|0.6|hehe he haw/clash royale laugh;Minecraft Villager|0.6|villager/hmm;Mimimi|0.6|snore mimimi;2000 Years Later|0.6|spongebob narrator;Windows XP Shutdown|0.5|windows shutdown/windows startup;Record Scratch|0.5|;Sad Trombone|0.5|wah wah;iPhone Alarm|0.4|radar;Why Are You Running|0.4|;Road Work Ahead|0.4|;Hello Darkness|0.4|sound of silence;Nani|0.4|omae wa mou;Mario Coin|0.4|;Yeet|0.4|;Gnome|0.4|hoo;Nokia Ringtone|0.3|;Wilhelm Scream|0.3|;Hehe Boi|0.3|;Boing|0.3|;Dial Up|0.3|dial up internet;Cat Laughing|0.3|;Duolingo|0.2|;Fart|3|fart sound/fart noise;Bark Fart|0.3|dog bark fart/barking fart;Oh No No No|0.6|oh no no no laugh;GTA Wasted|0.5|wasted;Mission Passed|0.6|mission passed respect;What the Sigma|0.6|erm what the sigma;Owen Wilson Wow|0.4|owen wilson;Kachow|0.4|;Bing Chilling|0.4|;Sigma Music|0.4|sigma song;Hamster Violin|0.4|sad hamster violin;Wii Music|0.4|wii shop;Chicken Jockey|0.5|;Discord Join|0.3|discord call;Minecraft Eating|0.3|;Thud|0.3|;Steel Sting|0.3|spongebob steel sting;Goofy Holler|0.3|goofy yell;Waltuh|0.1|;Snapchat Notification|0.2|"},
+{id:"ss",q:"Name Gen Z or Alpha slang that starts with S",h:"S for sigma (too obvious)",a:"Sigma|18|sigma male;Skibidi|15|;Sus|12|sussy;Slay|10|;Sheesh|8|;Simp|5|;Salty|3|;Stan|3|;Skill issue|2|;Slaps|2|;Snatched|1.5|;Shook|1.5|;Savage|1.5|;Spill the tea|1|spill;Situationship|1|;Standing on business|1|;Sending me|1|sending;Ship|1|shipping;Scuba|0.8|;Side quest|0.8|;Sick|0.8|;Sksksk|0.6|;Soft launch|0.6|;Sauce|0.5|;Side eye|0.5|;Secure the bag|0.4|;Snack|0.4|;Son im crine|0.1|;Stay mad|0.3|;Sleeping on|0.3|;Six seven|2|67/6 7;Swag|0.8|;Shade|0.6|throwing shade;Smh|0.5|;Squad|0.5|;Sis|0.4|;Sweat|0.4|;Skrrt|0.3|;Shawty|0.3|;Straight up|0.3|;Snitch|0.2|"},
+{id:"tr",q:"Name a meme or trend from 2025 or 2026",h:"Recent stuff only. NicheTok earns big aura.",a:"Six Seven|20|67/6 7/six seven/doot doot;Italian Brainrot|12|brainrot animals;Aura Farming|9|aura farm/boat kid;Labubu|7|labubus/labooboo/laboobu;Chill Guy|5|;Great Meme Reset|5|meme reset/the great meme reset/great meme reset of 2026;Clanker|4|clankers;Steal a Brainrot|3|;Grow a Garden|3|;Tung Tung Tung Sahur|3|tung tung sahur;Moo Deng|2.5|;Dubai Chocolate|2|;OIIA Cat|2|spinning cat;Nihilist Penguin|2|penguin walking away;Lock in|1.5|locking in;Crash out|1.2|;Mogging|1.2|;Scuba|1|;Crine|0.8|son im crine;Quiet on the creek|0.6|;Quandale Dingle|0.6|;Eye of Rah|0.4|;365 Buttons|0.4|;Niche Fruits|0.4|;Dudeman|0.3|;My Mother Ate Fries|0.1|;Eeffoc|0.3|adrian eeffoc;Instagrammar|0.3|;We Are So Beeped|0.3|so beeped;One Tooth Wonders|0.2|;KPop Demon Hunters|2|kpop demon hunters/golden/huntrix;Chicken Jockey|1.5|minecraft movie/i am steve;Tralalero Tralala|1.5|tralalero;Jet2 Holiday|1|nothing beats a jet2 holiday;Ballerina Cappuccina|1|ballerina;Skibidi|1|;Brainrot|0.8|;Gen Z Stare|0.6|;Nonchalant|0.6|;We Listen and We Dont Judge|0.6|;Ghibli Trend|0.6|ghibli;Brr Brr Patapim|0.6|patapim;Glazing|0.6|;Lafufu|0.3|;AI Action Figure|0.4|action figure trend/starter pack;Matcha|0.4|"}
+];
+const LOOK={"ib": ["#33d17a", "s-brain"], "sl": ["#ffe14d", "s-shades"], "an": ["#5ec8ff", "s-cat"], "mx": ["#ff8a3d", "s-moai"], "gm": ["#9ad94a", "s-peng"], "fm": ["#ff9ec4", "s-hippo"], "in": ["#ff6b4a", "s-fire"], "gd": ["#ffe14d", "s-fire"], "sk": ["#5ec8ff", "s-moai"], "dn": ["#ff7ab0", "s-peng"], "sd": ["#ffb020", "s-capy"], "ss": ["#9ad94a", "s-shades"], "tr": ["#ff7ab0", "s-brain"]};
+const TIERS=[
+ {n:"One in a Memeillion",min:-1,pts:100,c:"#ff3d8b",sq:"🟥",d:"Only the single rarest answer to each prompt"},
+ {n:"Sigma",min:0,pts:85,c:"#ff8a3d",sq:"🟧",d:"Under 1% of players"},
+ {n:"Goated",min:1,pts:65,c:"#ffe14d",sq:"🟨",d:"1% to 2%"},
+ {n:"Based",min:2,pts:45,c:"#33d17a",sq:"🟩",d:"2% to 5%"},
+ {n:"Mid",min:5,pts:25,c:"#5ec8ff",sq:"🟦",d:"5% to 10%"},
+ {n:"NPC",min:10,pts:10,c:"#c3c7dc",sq:"⬜",d:"10% or more"}];
+const LEVELS=[[0,"NPC mode"],[40,"Woke up"],[110,"Shades on"],[190,"Iced out"],[280,"Fresh fit"],[380,"Aura glow"],[500,"On fire"],[620,"One in a Memeillion"]];
+const RANKS=[[600,"One in a Memeillion"],[450,"Certified sigma"],[300,"Aura farmer"],[150,"Lowkey mid"],[0,"Certified NPC"]];
+const BAD=["fuck","shit","bitch","cunt","dick","cock","puss","nigg","fag","retard","whore","slut","rape","porn","sex","nazi","hitler","kys","penis","vagina","boob","nude","huzz","foid","bop"];
+const ADD_AT=3,W=20;
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/^the\s+/,"").replace(/[^a-z0-9]/g,"");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parseP(p){p.ans=p.a.split(";").map(x=>{const[n,pc,al]=x.split("|");const nm=String(n||"").trim().slice(0,48);return{n:nm,p:isFinite(+pc)&&+pc>0?+pc:.5,key:norm(nm),k:[nm,...(al?al.split("/"):[])].map(norm).filter(Boolean)}}).filter(a=>a.key);p.extra=[];return p}
+P.forEach(parseP);
+/* fresh daily prompts written to the database each night; the built-in pool is the fallback */
+const DAILY={
+/*NEXT-DAY*/};
+let DP=[],dpState="wait",lastDocs=[];const allP=()=>P.concat(DP);
+function useDaily(arr,d){const ok=(Array.isArray(arr)?arr:[]).filter(v=>v&&typeof v.q==="string"&&typeof v.a==="string"&&v.a.length<60000).slice(0,7);
+ if(ok.length!==7)return false;const ps=ok.map((v,i)=>parseP({id:"d"+d.replace(/-/g,"")+"-"+i,q:v.q.slice(0,100),h:String(v.h||"").slice(0,100),a:v.a,dyn:i})).filter(p=>p.ans.length>=5);
+ if(ps.length!==7)return false;DP=ps;dpState="ok";if(lastDocs.length)agg(lastDocs);return true}
+const all=p=>p.ans.concat(p.extra);
+const L={players:0,N:{},cnt:{},miss:{}};
+const pct=(p,a)=>{const N=L.N[p.id]||0,c=(L.cnt[p.id]||{})[a.key]||0;return Math.round((c+W*a.p/100)/(N+W)*1000)/10};
+const memOf=p=>{let b=null,bv=1e9;for(const a of p.ans){const v=pct(p,a);if(v<=bv){bv=v;b=a}}return b};
+const tierOf=(v,p,a)=>{if(p&&a&&memOf(p).key===a.key)return TIERS[0];const T=TIERS.slice(1);return T.find((t,i)=>i===T.length-1||v<T[i+1].min)};
+/* autocorrect: typo distance with swapped letters, stretched letters (sheeeesh), sound-alikes, and unfinished long names */
+function osa(a,b){const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+const sq=k=>k.replace(/(.)\1+/g,"$1");
+const snd=k=>sq(k.replace(/ph/g,"f").replace(/ck|q/g,"k").replace(/c(?=[aou])/g,"k").replace(/z/g,"s").replace(/y/g,"i").replace(/[aeiou]+$/,""));
+const lim=n=>n<=3?0:n<=6?1:n<=10?2:3;
+function match(p,raw){const k=norm(raw);if(!k)return null;const A=all(p);
+ for(const a of A)if(a.k.includes(k))return a;
+ const ks=sq(k),kn=snd(k);let best=null,bs=9;
+ for(const a of A)for(const key of a.k){
+  if(sq(key)===ks)return{...a,fix:"auto"};if(kn.length>3&&snd(key)===kn){bs=0;best=a;continue}
+  const d=osa(ks,sq(key)),L=Math.max(ks.length,sq(key).length);
+  if(d<=lim(Math.min(ks.length,sq(key).length))+(ks.length>=5?1:0)){const sc=d/L;if(sc<bs){bs=sc;best=a}}
+  if(k.length>=6&&key.length>=10&&key.startsWith(k)&&k.length>=key.length*.45){const sc=.3;if(sc<bs){bs=sc;best=a}}}
+ if(best)return{...best,fix:"ask"};
+ if(p.re&&p.re.test(k)&&clean(k))return{n:raw.trim(),p:p.unk,key:k,k:[k]};return null}
+const clean=k=>k.length>1&&k.length<=32&&!BAD.some(b=>k.includes(b));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function rng(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const pick=r=>{const a=[...P.keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,7).map(i=>P[i])};
+useDaily(DAILY[today()],today());
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id),app=$("app");
+let S={},tick=null,db=null,uid=null,shown=0;
+
+/* stars + tiers */
+{let s="",r=rng("stars");for(let i=0;i<70;i++)s+=`<circle cx="${(r()*300).toFixed(0)}" cy="${(-1100+r()*900).toFixed(0)}" r="${(r()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.4).toFixed(2)}"/>`;$("stars").innerHTML=s}
+$("tiers").innerHTML=TIERS.map(t=>`<li><b style="background:${t.c}">${t.n}</b><span>+${t.pts} aura · ${t.d}</span></li>`).join("");
+
+/* aura climb */
+const lvlOf=a=>LEVELS.reduce((m,l,i)=>a>=l[0]?i:m,0);
+function setAura(total,gain){const li=lvlOf(total),prev=lvlOf(shown);shown=total;
+ document.querySelectorAll("#hero .pt").forEach(e=>e.classList.toggle("on",li>=+e.dataset.l));
+ $("body").setAttribute("fill",li>=7?"url(#gold)":li>=1?"#ffd166":"#b9bdd0");
+ $("mouth").setAttribute("d",li>=1?"M-14 14Q0 30 14 14":"M-12 18h24");
+ $("world").style.transform=`translateY(${li*150}px)`;
+ $("aura").textContent=total+" aura";$("lvl").textContent=LEVELS[li][1];
+ const nx=LEVELS[li+1];$("prog").style.width=(nx?(total-LEVELS[li][0])/(nx[0]-LEVELS[li][0])*100:100)+"%";
+ $("next").textContent=nx?`Next look: ${nx[1]} at ${nx[0]} aura`:"Max level. You are the meme.";
+ if(gain){const f=document.createElement("div");f.className="plus";f.textContent="+"+gain;$("fx").append(f);setTimeout(()=>f.remove(),1500)}
+ if(li>prev){const h=$("hero");h.classList.remove("pop");void h.getBBox();h.classList.add("pop");const u=$("unlock");u.textContent="New look unlocked: "+LEVELS[li][1];u.classList.add("on");setTimeout(()=>u.classList.remove("on"),2600)}}
+
+/* live data */
+function agg(docs){lastDocs=docs;L.players=docs.length;L.N={};L.cnt={};L.miss={};
+ for(const d of docs){const x=d.data()||{},a=x.a||{},m=x.m||{};
+  for(const pid in a){if(!Array.isArray(a[pid])||!a[pid].length)continue;L.N[pid]=(L.N[pid]||0)+1;const c=L.cnt[pid]||(L.cnt[pid]={});for(const k of new Set(a[pid].map(String)))c[k]=(c[k]||0)+1}
+  for(const pid in m){if(!Array.isArray(m[pid]))continue;const mm=L.miss[pid]||(L.miss[pid]={}),seen=new Set();
+   for(const disp of m[pid].slice(0,25)){if(typeof disp!=="string")continue;const k=norm(disp);if(!k||seen.has(k))continue;seen.add(k);const v=mm[k]||(mm[k]={u:0,d:{}});v.u++;v.d[disp]=(v.d[disp]||0)+1}}}
+ for(const p of allP()){const base=new Set(p.ans.flatMap(a=>a.k));p.extra=Object.entries(L.miss[p.id]||{}).filter(([k,v])=>v.u>=ADD_AT&&clean(k)&&!base.has(k)).map(([k,v])=>({n:Object.entries(v.d).sort((a,b)=>b[1]-a[1])[0][0].trim().slice(0,32),p:.3,key:k,k:[k],added:1}))}
+ $("live").textContent=L.players?`Rarity: live from ${L.players} player${L.players>1?"s":""}, blended with starter estimates`:"Rarity: starter estimates until players join"}
+function loadDaily(){const d=today();if(useDaily(DAILY[d],d))return refreshHome();
+ if(STANDALONE){fetch("daily/"+d+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(x=>{if(d!==today())return;if(!x||!useDaily(x.prompts,d)){DP=[];dpState="none"}refreshHome()}).catch(()=>{dpState="none";refreshHome()});return}if(!db){dpState="none";return refreshHome()}
+ db.doc("daily/"+d).get().then(s=>{if(d!==today())return;const x=s.exists?s.data():null,arr=x&&Array.isArray(x.prompts)?x.prompts:[];
+  if(!useDaily(arr,d)){DP=[];dpState="none"}refreshHome()}).catch(()=>{dpState="none";refreshHome()})}
+function refreshHome(){try{if(onHome)start()}catch(e){}}
+setTimeout(()=>{if(dpState==="wait"){dpState="none";refreshHome()}},6000);
+(async()=>{try{if(STANDALONE){$("live").textContent="Rarity: built-in estimates";if(dpState!=="ok")loadDaily();return}db=await claude.use("db");if(!db){if(dpState==="wait"){dpState="none";refreshHome()}return}if(dpState!=="ok")loadDaily();const u=await claude.use("user");uid=u?await u.id():null;
+ $("live").textContent="Rarity: loading live stats…";
+ const t=setTimeout(()=>{$("live").textContent="Rarity: live stats are slow, using starter estimates"},10000);
+ db.collection("players").onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);agg(s.docs)},()=>{clearTimeout(t);$("live").textContent="Rarity: starter estimates"})}catch(e){}})();
+async function save(){if(!db||!uid)return;try{const ref=db.collection("players").doc(uid),s=await ref.get();
+ const x=s.exists?JSON.parse(JSON.stringify(s.data())):{};x.a=x.a||{};x.m=x.m||{};
+ S.res.forEach((r,j)=>{const pid=S.qs[j].id;if(r.key){const a=x.a[pid]||[];if(!a.includes(r.key))a.push(r.key);x.a[pid]=a.slice(-40)}
+  if(r.miss.length){const m=x.m[pid]||[];for(const d of r.miss)if(!m.some(e=>norm(e)===norm(d)))m.push(d.slice(0,40));x.m[pid]=m.slice(-20)}});
+ x.t=Date.now();await ref.set(x)}catch(e){}}
+
+/* screens */
+function start(){clearInterval(tick);setAura(0);const done=store.get("memeillion-"+today());
+ app.innerHTML=`<div class="toprow"><p class="k" style="margin:0">Daily scroll · ${new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</p><p class="cdl">New prompts in <b class="cd"></b></p></div>
+ <h2>7 prompts. 25 seconds each. Be the only one who said it.</h2>
+ <p class="hint">Say "skibidi" and you get 10 aura. Say "Glorbo Fruttodrillo" and you get 85. Find the one rarest answer, the Memeillion, for 100.</p>
+ <ol class="how"><li>Type one answer per prompt. Answers we don't know yet bounce, so keep trying.</li><li>The rarer your answer, the more aura you get, and the cooler your character looks.</li>${STANDALONE?"":`<li>New answers join the game once ${ADD_AT} different players type them.</li>`}</ol>
+ ${done?`<p class="you" style="margin-top:20px">Today: ${done.total} aura · ${esc(done.rank)}</p>`:""}
+ <div class="row">${done?`<button class="btn" id="res">See today's results</button>`:`<button class="btn" id="go">Play today's 7</button>`}<button class="btn ghost" id="pr">Practice round</button></div>`;
+ const g=$("go");if(g){if(dpState==="wait"){g.disabled=true;g.textContent="Loading today's prompts…"}g.onclick=()=>begin("daily")}
+ const r=$("res");if(r)r.onclick=()=>{S={mode:"daily",qs:done.qs.map(i=>allP().find(p=>p.id===i)).filter(Boolean),res:done.res,i:7};setAura(done.total);end(true)};
+ $("pr").onclick=()=>begin("practice")}
+
+function begin(mode){S={mode,qs:mode==="daily"?(dpState==="ok"?DP.slice():pick(rng(today()))):pick(Math.random),res:[],i:0};setAura(0);ask()}
+const dots=()=>`<div class="dots">${S.qs.map((_,j)=>{const r=S.res[j],t=r&&r.t?TIERS.find(x=>x.n===r.t):null;return`<i class="${j===S.i&&!r?"c":r?"d":""}"${t?` style="background:${t.c}"`:""}></i>`}).join("")}</div>`;
+const qhead=(p,k)=>{const PAL=[["#33d17a","s-brain"],["#ffe14d","s-shades"],["#5ec8ff","s-cat"],["#ff8a3d","s-moai"],["#ff9ec4","s-hippo"],["#9ad94a","s-peng"],["#ffb020","s-capy"]],[c,sy]=LOOK[p.id]||PAL[(p.dyn||0)%7];return`<div class="qhead" style="--qc:${c}"><p class="qk">${k}</p><h2>${esc(p.q)}</h2><p class="qh">${esc(p.h)}</p><svg class="qs" viewBox="0 0 100 100" aria-hidden="true"><use href="#${sy}"/></svg></div>`};
+function confetti(n,cols){const box=$("conf");for(let i=0;i<n;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=cols[i%cols.length];e.style.animationDelay=Math.random()*.4+"s";e.style.setProperty("--x",(Math.random()*160-80)+"px");e.style.setProperty("--rz",(Math.random()*720-360)+"deg");box.append(e);setTimeout(()=>e.remove(),2600)}}
+
+function ask(){const p=S.qs[S.i],miss=[];let t0=Date.now(),done=false,pend=null;
+ app.innerHTML=`${dots()}${qhead(p,(S.mode==="daily"?"Daily":"Practice")+" · "+(S.i+1)+" of 7")}
+ <div class="timer"><b id="tb"></b></div><p class="secs" id="ts">25s</p>
+ <form id="f" autocomplete="off"><input id="in" aria-label="Your answer" placeholder="Type your answer" maxlength="40" autocapitalize="off" spellcheck="false"><button class="btn">Send it</button></form>
+ <div class="dym" id="dym" hidden></div>
+ <p class="msg" id="msg"></p><p class="tried" id="tried"></p>
+ <div class="row" style="margin-top:6px"><button class="btn ghost" id="sk">Skip</button></div>`;
+ const inp=$("in"),tb=$("tb"),ts=$("ts"),dym=$("dym");inp.focus();
+ const finish=(m,raw)=>{if(done)return;done=true;clearInterval(tick);const t=m?tierOf(pct(p,m),p,m):null;
+  S.res.push({fix:m&&m.fix?raw||null:null,n:m?m.n:null,key:m?m.key:null,p:m?pct(p,m):null,pts:t?t.pts:0,t:t?t.n:null,added:m&&m.added?1:0,miss});reveal()};
+ const bounce=v=>{if(!miss.some(e=>norm(e)===norm(v)))miss.push(v);inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");
+  $("msg").textContent="Not in the meme database yet. Try another!";$("tried").textContent="Bounced: "+miss.join(", ");inp.value="";inp.focus()};
+ const hideDym=()=>{pend=null;dym.hidden=true;dym.textContent=""};
+ const tryIt=()=>{const v=inp.value.trim();if(!v)return;
+  if(pend&&norm(v)===norm(pend.raw))return finish(pend.m,pend.raw);
+  const m=match(p,v);if(m&&m.fix!=="ask")return finish(m,v);
+  if(m){pend={m,raw:v};$("msg").textContent="";dym.hidden=false;
+   dym.innerHTML=`<span>Did you mean <b>${esc(m.n)}</b>?</span><span class="dyb"><button type="button" class="btn sm" id="dy">Yes, submit</button><button type="button" class="btn ghost sm" id="dn">No</button></span>`;
+   $("dy").onclick=()=>finish(pend.m,pend.raw);$("dn").onclick=()=>{const r=pend.raw;hideDym();bounce(r)};$("dy").focus();return}
+  hideDym();bounce(v)};
+ inp.oninput=()=>{inp.classList.remove("bad");if(pend&&norm(inp.value)!==norm(pend.raw))hideDym()};
+ $("f").onsubmit=e=>{e.preventDefault();tryIt()};$("sk").onclick=()=>finish(null);
+ tick=setInterval(()=>{const left=Math.max(0,25-(Date.now()-t0)/1000);tb.style.width=left/25*100+"%";tb.className=left<6?"low":"";ts.textContent=Math.ceil(left)+"s";
+  if(left<=0){if(pend)return finish(pend.m,pend.raw);const v=inp.value.trim(),m=v&&match(p,v);if(!m&&v&&!miss.some(e=>norm(e)===norm(v)))miss.push(v);finish(m||null,v)}},100)}
+
+function rows(p,list,me,tag){const v=list.map(a=>[a,pct(p,a)]),mx=Math.max(...v.map(x=>x[1]),1);
+ return v.map(([a,x])=>`<li class="${a.key===me?"me":""}"><span>${esc(a.n)}${a.added?' <span class="pct">· added by players</span>':""}</span><span class="pct">${tag?`<i class="tt" style="background:${tierOf(x,p,a).c}">${tierOf(x,p,a).n}</i> `:""}${x}%</span><span class="bar"><b style="width:${Math.max(4,x/mx*100)}%;background:${tierOf(x,p,a).c}"></b></span></li>`).join("")}
+
+function reveal(){const p=S.qs[S.i],r=S.res[S.i],t=r.t?TIERS.find(x=>x.n===r.t):null,total=S.res.reduce((s,x)=>s+x.pts,0);
+ setAura(total,r.pts);setTimeout(()=>{if(r.pts>=65)confetti(r.pts>=100?60:34,["#ffe14d","#ff3d8b","#33d17a","#5ec8ff","#ff8a3d"])},60);
+ const sorted=all(p).slice().sort((a,b)=>pct(p,b)-pct(p,a)),top=sorted.slice(0,5),mem=memOf(p);
+ const sug=r.miss.map(d=>{const v=(L.miss[p.id]||{})[norm(d)],n=Math.min(ADD_AT,(v?v.u:0)+1);return`“${esc(d)}” (${n}/${ADD_AT})`}).join(", ");
+ app.innerHTML=`${dots()}<p class="k">${esc(p.q)}</p>
+ <div class="rhead" style="--qc:${t?t.c:"#c3c7dc"}">${t?`<span class="badge">${t.n}</span><p class="big">+${r.pts}</p><p class="you">${esc(r.n)}</p>${r.fix&&norm(r.fix)!==norm(r.n)?`<p class="rsm">You typed “${esc(r.fix)}”</p>`:""}<p class="rsm">About ${r.p}% of players say that.</p>`
+ :`<span class="badge">${r.miss.length?"Time's up":"Skipped"}</span><p class="big">+0</p><p class="rsm">No answer locked in this time.</p>`}</div>
+ ${sug&&!STANDALONE?`<p class="note" style="margin-top:0">Your new answers: ${sug} players so far. At ${ADD_AT} they join the game.</p>`:""}
+ <p class="sub">Most common answers</p><ul class="list">${rows(p,top,r.key)}</ul>
+ <div class="memb${mem.key===r.key?" got":""}"><p class="memt">The Memeillion</p><p class="memans">${esc(mem.n)}</p><p class="rsm">${mem.key===r.key?"You found it. The rarest answer there is. +100 aura.":"The single rarest answer to this prompt. Only this one is worth 100 aura."}</p></div>
+ <details class="allans"><summary>See all ${sorted.length} answers</summary><div class="scrollbox"><ul class="list">${rows(p,sorted,r.key,1)}</ul>${p.re?`<p class="rsm" style="padding:10px 0">Plus any other real word that ends in -maxxing.</p>`:""}</div></details>
+ <div class="row"><button class="btn" id="nx">${S.i<6?"Next prompt":"See my aura"}</button></div>`;
+ const b=$("nx");b.focus();b.onclick=()=>{S.i++;S.i<7?ask():end()}}
+
+function end(replay){const total=S.res.reduce((s,r)=>s+r.pts,0),rank=RANKS.find(r=>total>=r[0])[1];
+ if(!replay){if(S.mode==="daily")store.set("memeillion-"+today(),{total,rank,res:S.res,qs:S.qs.map(q=>q.id)});save()}
+ const grid=S.res.map(r=>r.t?TIERS.find(x=>x.n===r.t).sq:"⬛").join("");
+ const txt=`Memeillion ${S.mode==="daily"?today():"practice"}\n${grid}\n${total} aura · ${rank}`;
+ app.innerHTML=`<p class="k">${S.mode==="daily"?"Today's scroll":"Practice round"} · done</p><h2>${esc(rank)}</h2><p class="big">${total}<span style="font-size:.38em"> / 700 aura</span></p>
+ <ul class="list">${S.res.map((r,j)=>`<li><span><b>${esc(S.qs[j]?S.qs[j].q:"")}</b><br>${r.n?esc(r.n)+" · "+esc(r.t):"<span class='pct'>no answer</span>"}</span><span class="pct">+${r.pts}</span></li>`).join("")}</ul>
+ <p class="cdl" style="margin-top:20px">Next daily scroll in <b class="cd"></b></p>
+ <div class="share">${esc(txt)}</div>
+ <div class="row"><button class="btn" id="cp">Copy score</button><button class="btn ghost" id="pr">Practice round</button><button class="btn ghost" id="hm">Home</button></div>`;
+ const cp=$("cp");cp.onclick=async()=>{try{await navigator.clipboard.writeText(txt);cp.textContent="Copied"}catch(e){cp.textContent="Select the text above to copy"}};
+ $("pr").onclick=()=>begin("practice");$("hm").onclick=start}
+
+let day=today(),onHome=true;
+function clock(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(0,Math.floor((m-n)/1000)),f=x=>String(x).padStart(2,"0");
+ const txt=f(Math.floor(t/3600))+":"+f(Math.floor(t%3600/60))+":"+f(t%60);document.querySelectorAll(".cd").forEach(e=>e.textContent=txt);
+ if(today()!==day){day=today();DP=[];dpState="wait";loadDaily();if(onHome||!S.qs||S.i>=7)start()}}
+const clockTick=setInterval(clock,1000);
+const _start=start;start=function(){onHome=true;_start();clock()};
+const _begin=begin;begin=function(m){onHome=false;_begin(m)};
+const _end=end;end=function(r){_end(r);clock()};
+start();
+}
+</script>
+</body>
+</html>
