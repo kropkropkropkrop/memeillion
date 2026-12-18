@@ -303,7 +303,7 @@ P.forEach(parseP);
 const DAILY=window.DAILY||{};
 let DP=[],dpState="wait",lastDocs=[];const allP=()=>P.concat(DP);
 function useDaily(arr,d){const ok=(Array.isArray(arr)?arr:[]).filter(v=>v&&typeof v.q==="string"&&typeof v.a==="string"&&v.a.length<60000).slice(0,7);
- if(ok.length!==7)return false;const ps=ok.map((v,i)=>parseP({id:"d"+d.replace(/-/g,"")+"-"+i+"-"+norm(v.q).slice(0,10),q:v.q.slice(0,100),h:String(v.h||"").slice(0,100),a:v.a,dyn:i})).filter(p=>p.ans.length>=5);
+ if(ok.length!==7)return false;const ps=ok.map((v,i)=>parseP({id:"d"+d.replace(/-/g,"")+"-"+i+"-"+norm(v.q).slice(0,10),q:v.q.slice(0,100),h:String(v.h||"").slice(0,100),a:(P.find(x=>x.q.toLowerCase()===v.q.toLowerCase())||v).a,dyn:i})).filter(p=>p.ans.length>=5);
  if(ps.length!==7)return false;DP=ps;dpState="ok";if(lastDocs.length)agg(lastDocs);return true}
 const all=p=>p.ans.concat(p.extra);
 const L={players:0,N:{},cnt:{},miss:{}};
